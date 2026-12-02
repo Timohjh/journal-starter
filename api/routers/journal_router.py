@@ -70,27 +70,13 @@ async def get_all_entries(entry_service: EntryServiceDependency) -> EntryListRes
 
 @router.get("/entries/{entry_id}")
 async def get_entry(entry_id: str, entry_service: EntryServiceDependency) -> Entry:
-    """Get a journal entry by ID."""
-    # TODO: Implement this endpoint to return a single journal entry by ID.
-    #
-    # Steps to implement:
-    # 1. Use await entry_service.get_entry(entry_id) to fetch the entry.
-    # 2. If entry is None, raise HTTPException with status_code=404.
-    # 3. Return the Entry model directly (not wrapped in a dict).
-    #
-    # Example response (status 200):
-    # {
-    #     "id": "uuid-string",
-    #     "work": "...",
-    #     "struggle": "...",
-    #     "intention": "...",
-    #     "created_at": "...",
-    #     "updated_at": "..."
-    # }
-    #
-    # Hint: Check the update_entry endpoint for similar patterns.
-    # See docs/04-get-entry.md for the exercise walkthrough.
-    raise HTTPException(status_code=501, detail="Not implemented - complete this endpoint!")
+
+    in_entry = await entry_service.get_entry(entry_id)
+
+    if in_entry is None:
+        raise HTTPException(status_code=404, detail="Entry not found")
+
+    return in_entry
 
 
 @router.patch("/entries/{entry_id}")

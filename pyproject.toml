@@ -19,7 +19,7 @@ dev = [
     "pytest>=9.0.2",
     "pytest-asyncio",
     "ruff",
-    "pyright",
+    "pyright[nodejs]",
     "pre-commit",
 ]
 
