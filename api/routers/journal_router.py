@@ -70,7 +70,7 @@ async def get_all_entries(entry_service: EntryServiceDependency) -> EntryListRes
 
 @router.get("/entries/{entry_id}")
 async def get_entry(entry_id: str, entry_service: EntryServiceDependency) -> Entry:
-
+    """Get a journal entry by ID."""
     in_entry = await entry_service.get_entry(entry_id)
 
     if in_entry is None:
